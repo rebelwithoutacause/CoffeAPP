@@ -59,12 +59,12 @@ CoffeeApp/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/coffee-tales.git
+git clone https://github.com/rebelwithoutacause/CoffeAPP.git
 ```
 
 2. Navigate to the project directory:
 ```bash
-cd coffee-tales
+cd CoffeAPP
 ```
 
 3. Open `coffee.html` in your web browser:
