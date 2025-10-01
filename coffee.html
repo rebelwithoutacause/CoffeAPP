@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Tales</title>
+    <link rel="stylesheet" href="coffee.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Special Elite', monospace;
+            font-size: 14px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .min-h-screen {
+            min-height: 100vh;
+            padding: 1rem !important;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+
+        .gap-6 {
+            gap: 1.5rem;
+        }
+
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+
+        .space-y-6 > * + * {
+            margin-top: 1.5rem;
+        }
+
+        .space-y-8 > * + * {
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-cols-1 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="min-h-screen bg-cream relative" style="padding: 1.5rem 1rem; overflow: hidden;">
+            <div class="absolute" style="inset: 0; opacity: 0.3; background-image: url('https://www.transparenttextures.com/patterns/old-map.png');"></div>
+            <div class="absolute" style="top: 2rem; left: 2rem; font-size: 4rem; opacity: 0.2; color: #3e2723;">☕</div>
+            <div class="absolute" style="top: 2rem; right: 2rem; font-size: 4rem; opacity: 0.2; color: #3e2723;">☕</div>
+
+            <div class="text-center relative" style="z-index: 10; margin-bottom: 2rem;">
+                <div class="flex items-center justify-center" style="margin-bottom: 1.5rem;">
+                    <div style="height: 0.125rem; width: 5rem; background-color: #8d6e63;"></div>
+                    <div style="margin: 0 1rem; color: #8d6e63;">✦</div>
+                    <div style="height: 0.125rem; width: 5rem; background-color: #8d6e63;"></div>
+                </div>
+
+                <h1 class="font-cormorant" style="font-size: 2.5rem; font-weight: bold; color: #3e2723; margin-bottom: 0.5rem; letter-spacing: 0.025em;">
+                    Coffee Tales
+                </h1>
+                <div style="font-size: 2rem; margin-bottom: 1rem;">☕</div>
+
+                <p class="font-typewriter" style="color: #5d4037; font-size: 0.9rem; max-width: 42rem; margin: 0 auto; line-height: 1.5;">
+                    Step into a world of aromatic stories and rich traditions
+                </p>
+
+                <div class="flex items-center justify-center" style="margin-top: 1.5rem;">
+                    <div style="height: 0.125rem; width: 5rem; background-color: #8d6e63;"></div>
+                    <div style="margin: 0 1rem; color: #8d6e63;">✦</div>
+                    <div style="height: 0.125rem; width: 5rem; background-color: #8d6e63;"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 relative" style="max-width: 56rem; width: 100%; margin: 0 auto; z-index: 10;">
+                <button onclick="showPage('history')" class="menu-button">
+                    <div class="absolute" style="top: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╔</div>
+                    <div class="absolute" style="top: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╗</div>
+                    <div class="absolute" style="bottom: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╚</div>
+                    <div class="absolute" style="bottom: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╝</div>
+                    <div class="flex flex-col items-center justify-center" style="gap: 0.5rem;">
+                        <span style="font-size: 2rem;">📜</span>
+                        <span class="font-cormorant" style="font-size: 1.2rem; font-weight: bold; color: #3e2723;">History</span>
+                    </div>
+                </button>
+
+                <button onclick="showPage('facts')" class="menu-button">
+                    <div class="absolute" style="top: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╔</div>
+                    <div class="absolute" style="top: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╗</div>
+                    <div class="absolute" style="bottom: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╚</div>
+                    <div class="absolute" style="bottom: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╝</div>
+                    <div class="flex flex-col items-center justify-center" style="gap: 0.5rem;">
+                        <span style="font-size: 2rem;">✨</span>
+                        <span class="font-cormorant" style="font-size: 1.2rem; font-weight: bold; color: #3e2723;">Interesting Facts</span>
+                    </div>
+                </button>
+
+                <button onclick="showPage('countries')" class="menu-button">
+                    <div class="absolute" style="top: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╔</div>
+                    <div class="absolute" style="top: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╗</div>
+                    <div class="absolute" style="bottom: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╚</div>
+                    <div class="absolute" style="bottom: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╝</div>
+                    <div class="flex flex-col items-center justify-center" style="gap: 0.5rem;">
+                        <span style="font-size: 2rem;">🌍</span>
+                        <span class="font-cormorant" style="font-size: 1.2rem; font-weight: bold; color: #3e2723;">Coffee by Country</span>
+                    </div>
+                </button>
+
+                <button onclick="showPage('prices')" class="menu-button">
+                    <div class="absolute" style="top: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╔</div>
+                    <div class="absolute" style="top: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╗</div>
+                    <div class="absolute" style="bottom: 0.5rem; left: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╚</div>
+                    <div class="absolute" style="bottom: 0.5rem; right: 0.5rem; color: #8d6e63; font-size: 1.5rem;">╝</div>
+                    <div class="flex flex-col items-center justify-center" style="gap: 0.5rem;">
+                        <span style="font-size: 2rem;">💰</span>
+                        <span class="font-cormorant" style="font-size: 1.2rem; font-weight: bold; color: #3e2723;">Prices & Orders</span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="text-center relative" style="margin-top: 1.5rem; z-index: 10;">
+                <p class="font-typewriter" style="color: #5d4037; font-size: 0.875rem; font-style: italic;">
+                    Where every cup tells a story
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Page -->
+    <div id="history-page" class="page">
+        <div class="min-h-screen bg-cream relative" style="padding: 1.5rem 1rem; overflow: hidden;">
+            <div class="absolute" style="inset: 0; opacity: 0.3; background-image: url('https://www.transparenttextures.com/patterns/old-map.png');"></div>
+            <div style="max-width: 56rem; margin: 0 auto; position: relative; z-index: 10;">
+                <button onclick="showPage('home')" class="btn-back" style="margin-bottom: 2rem;">
+                    ← Back to Home
+                </button>
+
+                <div class="card" style="background: linear-gradient(to bottom, #fdf6e3, #f5e6d3); border: 8px solid #6d4c41;">
+                    <div class="text-center" style="margin-bottom: 2rem;">
+                        <h1 class="font-cormorant" style="font-size: 2rem; font-weight: bold; color: #3e2723; margin-bottom: 0.5rem;">
+                            The History of Coffee
+                        </h1>
+                        <div class="flex items-center justify-center">
+                            <div style="height: 0.15rem; width: 5rem; background-color: #8d6e63;"></div>
+                            <span style="margin: 0 0.5rem; font-size: 1.2rem;">☕</span>
+                            <div style="height: 0.15rem; width: 5rem; background-color: #8d6e63;"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- 9th Century -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    9th Century
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300" alt="Coffee Plant" style="width: 100%; max-width: 250px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">The Legend of Kaldi</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    According to legend, an Ethiopian goat herder named Kaldi discovered coffee when he noticed his goats became unusually energetic after eating berries from a certain tree. He reported his findings to local monks, who began using the berries to stay awake during long prayer sessions.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/History_of_coffee" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 15th Century -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    15th Century
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=300" alt="Coffee Berries" style="width: 100%; max-width: 250px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">Yemen and the Sufi Monks</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    Coffee cultivation and trade began in Arabia (Yemen). Sufi monks in Yemen used coffee to help them stay awake during nighttime devotions. By the end of the century, coffee was known in Mecca, Medina, Cairo, and Damascus. Coffee houses called "qahveh khaneh" began appearing in cities across the Near East.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Coffee_production_in_Yemen" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 1475 -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    1475
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=300" alt="Old Coffee House" style="width: 100%; max-width: 250px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">First Coffee House</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    Kiva Han, the world's first recorded coffee house, opened in Constantinople (now Istanbul). Coffee houses became important social gathering places, centers of conversation, and entertainment. They were sometimes called "Schools of the Wise" due to the intellectual discussions held there.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Coffeehouse" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 1600s -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    1600s
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300" alt="European Coffee" style="width: 100%; max-width: 180px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">Coffee Arrives in Europe</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    Coffee spread to Europe through Venetian trade merchants. Initially, some Christian leaders called it the "bitter invention of Satan," but Pope Clement VIII tasted it and enjoyed it so much that he gave it papal approval, baptizing it as an acceptable Christian beverage. Coffee houses began opening throughout Europe, with the first in Venice (1645), England (1650), and Paris (1672).
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/History_of_coffee#Europe" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 1773 -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    1773
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300" alt="American Coffee" style="width: 100%; max-width: 250px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">Boston Tea Party</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    Following the Boston Tea Party, Americans switched from tea to coffee as their preferred beverage, making it a symbol of patriotism. This event fundamentally changed American drinking culture and helped establish coffee as the national drink of the United States.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Boston_Tea_Party" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 1901 -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    1901
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300" alt="Instant Coffee" style="width: 100%; max-width: 200px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">Invention of Instant Coffee</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    Japanese-American chemist Satori Kato invented the first stable soluble coffee powder at the Pan-American Exposition in Buffalo, New York. This revolutionary invention made coffee more convenient and portable, eventually becoming popular during World War I and II.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Instant_coffee" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 1971 -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    1971
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=300" alt="Modern Coffee Shop" style="width: 100%; max-width: 150px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">Birth of Starbucks</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    The first Starbucks store opened at Pike Place Market in Seattle, Washington, by Jerry Baldwin, Zev Siegl, and Gordon Bowker. Initially selling only roasted coffee beans and equipment, it evolved into the world's largest coffeehouse chain, revolutionizing coffee culture globally.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Starbucks" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+
+                        <!-- 2000s -->
+                        <div class="flex" style="gap: 1rem; align-items: flex-start;">
+                            <div style="flex-shrink: 0; width: 6rem;">
+                                <div class="font-cormorant" style="background-color: #5d4037; color: #fdf6e3; font-weight: bold; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius: 0.4rem; text-align: center; border: 2px solid #3e2723; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    2000s
+                                </div>
+                            </div>
+                            <div style="flex: 1; background-color: #fdf6e3; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8d6e63; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=300" alt="Artisan Coffee" style="width: 100%; max-width: 200px; border-radius: 0.4rem; margin-bottom: 0.8rem; float: right; margin-left: 1rem;">
+                                <h3 class="font-cormorant" style="font-size: 1.1rem; font-weight: bold; color: #5d4037; margin-bottom: 0.5rem;">Third-Wave Coffee Movement</h3>
+                                <p class="font-typewriter" style="color: #3e2723; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                    The third-wave coffee movement emerged, treating coffee as an artisanal product rather than a commodity. This movement emphasizes high-quality beans, sustainable farming practices, direct trade, lighter roasts, and precise brewing methods. Specialty coffee shops focus on the origin, processing, and unique flavors of single-origin coffees.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Third-wave_coffee" target="_blank" style="color: #5d4037; font-size: 0.8rem; text-decoration: underline;">📖 Read more on Wikipedia</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <p class="font-typewriter" style="color: #5d4037; font-style: italic; font-size: 0.9rem;">
+                            From ancient Ethiopian highlands to your morning cup...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facts Page -->
+    <div id="facts-page" class="page">
+        <div class="min-h-screen bg-cream relative" style="padding: 1.5rem 1rem; overflow: hidden;">
+            <div class="absolute" style="inset: 0; opacity: 0.3; background-image: url('https://www.transparenttextures.com/patterns/old-map.png');"></div>
+            <div style="max-width: 48rem; margin: 0 auto; position: relative; z-index: 10;">
+                <button onclick="showPage('home')" class="btn-back" style="margin-bottom: 2rem;">
+                    ← Back to Home
+                </button>
+
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h1 class="font-cormorant" style="font-size: 3.75rem; font-weight: bold; color: #3e2723; margin-bottom: 1rem;">
+                        Coffee Facts
+                    </h1>
+                    <p class="font-typewriter" style="color: #5d4037;">
+                        Discover fascinating tidbits about your favorite brew
+                    </p>
+                </div>
+
+                <div class="card relative flex flex-col items-center justify-center" style="border-radius: 1rem; padding: 3rem; min-height: 25rem;">
+                    <div class="absolute" style="top: 1rem; left: 1rem; color: #8d6e63; font-size: 2.5rem;">╔</div>
+                    <div class="absolute" style="top: 1rem; right: 1rem; color: #8d6e63; font-size: 2.5rem;">╗</div>
+                    <div class="absolute" style="bottom: 1rem; left: 1rem; color: #8d6e63; font-size: 2.5rem;">╚</div>
+                    <div class="absolute" style="bottom: 1rem; right: 1rem; color: #8d6e63; font-size: 2.5rem;">╝</div>
+
+                    <div style="font-size: 4rem; margin-bottom: 2rem;">✨</div>
+
+                    <p id="fact-text" class="font-typewriter text-center" style="color: #3e2723; font-size: 1.25rem; line-height: 1.75; margin-bottom: 3rem;">
+                        Coffee is the second most traded commodity in the world after oil.
+                    </p>
+
+                    <button onclick="showRandomFact()" class="btn-primary" style="font-size: 1.5rem; padding: 1rem 2rem; border-radius: 0.75rem;">
+                        Show Me Another Fact ☕
+                    </button>
+                </div>
+
+                <div class="text-center" style="margin-top: 2rem;">
+                    <p id="fact-counter" class="font-typewriter" style="color: #5d4037; font-size: 0.875rem;">
+                        Fact 1 of 16
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Countries Page -->
+    <div id="countries-page" class="page">
+        <div class="min-h-screen bg-cream relative" style="padding: 1.5rem 1rem; overflow: hidden;">
+            <div class="absolute" style="inset: 0; opacity: 0.3; background-image: url('https://www.transparenttextures.com/patterns/old-map.png');"></div>
+            <div style="max-width: 80rem; margin: 0 auto; position: relative; z-index: 10;">
+                <button onclick="showPage('home')" class="btn-back" style="margin-bottom: 2rem;">
+                    ← Back to Home
+                </button>
+
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <h1 class="font-cormorant" style="font-size: 3.75rem; font-weight: bold; color: #3e2723; margin-bottom: 1rem;">
+                        Coffee Consumption by Country
+                    </h1>
+                    <p class="font-typewriter" style="color: #5d4037; margin-bottom: 1.5rem;">
+                        Annual consumption per capita (kg)
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr style="border-bottom: 4px solid #6d4c41;">
+                                    <th class="font-cormorant" style="font-size: 1.875rem; font-weight: bold; color: #3e2723; padding: 1rem 1.5rem; text-align: left;">Rank</th>
+                                    <th class="font-cormorant" style="font-size: 1.875rem; font-weight: bold; color: #3e2723; padding: 1rem 1.5rem; text-align: left;">Country</th>
+                                    <th class="font-cormorant" style="font-size: 1.875rem; font-weight: bold; color: #3e2723; padding: 1rem 1.5rem; text-align: right;">Consumption</th>
+                                    <th class="font-cormorant" style="font-size: 1.875rem; font-weight: bold; color: #3e2723; padding: 1rem 1.5rem; text-align: center;">Chart</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#1</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/fi.png" alt="Finland" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Finland</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">12.0 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 100%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#2</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/no.png" alt="Norway" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Norway</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">9.9 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 82.5%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#3</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/is.png" alt="Iceland" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Iceland</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">9.0 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 75%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#4</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/dk.png" alt="Denmark" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Denmark</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">8.7 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 72.5%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#5</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/nl.png" alt="Netherlands" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Netherlands</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">8.4 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 70%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#6</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/se.png" alt="Sweden" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Sweden</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">8.2 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 68.3%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#7</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/ch.png" alt="Switzerland" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Switzerland</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">7.9 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 65.8%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#8</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/be.png" alt="Belgium" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Belgium</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">6.8 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 56.7%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 2px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#9</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/lu.png" alt="Luxembourg" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Luxembourg</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">6.5 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 54.2%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.5rem; font-weight: bold;">#10</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; font-size: 1.125rem;"><img src="https://flagcdn.com/w40/ca.png" alt="Canada" style="width: 30px; margin-right: 0.75rem; vertical-align: middle;">Canada</td>
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 1rem 1.5rem; text-align: right; font-size: 1.125rem; font-weight: bold;">6.2 kg</td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="width: 100%; background-color: #d7ccc8; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                                            <div style="background-color: #5d4037; height: 100%; border-radius: 9999px; width: 51.7%; transition: width 0.5s ease;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <p class="font-typewriter" style="color: #5d4037; font-style: italic;">
+                            ☕ The Nordic countries really love their coffee! ☕
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prices Page -->
+    <div id="prices-page" class="page">
+        <div class="min-h-screen bg-cream relative" style="padding: 1.5rem 1rem; overflow: hidden;">
+            <div class="absolute" style="inset: 0; opacity: 0.3; background-image: url('https://www.transparenttextures.com/patterns/old-map.png');"></div>
+            <div style="max-width: 96rem; margin: 0 auto; position: relative; z-index: 10;">
+                <button onclick="showPage('home')" class="btn-back" style="margin-bottom: 2rem;">
+                    ← Back to Home
+                </button>
+
+                <div class="text-center" style="margin-bottom: 1.5rem;">
+                    <h1 class="font-cormorant" style="font-size: 2rem; font-weight: bold; color: #3e2723; margin-bottom: 0.5rem;">
+                        Global Coffee Prices
+                    </h1>
+                    <p class="font-typewriter" style="color: #5d4037; font-size: 0.9rem;">
+                        Compare coffee prices around the world
+                    </p>
+                </div>
+
+                <!-- Vintage World Map with Coffee Statistics -->
+                <div class="card" style="margin-bottom: 1.5rem; padding: 1.5rem;">
+                    <h2 class="font-cormorant text-center" style="font-size: 1.5rem; font-weight: bold; color: #3e2723; margin-bottom: 0.5rem;">
+                        ☕ Interactive World Coffee Map
+                    </h2>
+                    <p class="font-typewriter text-center" style="font-size: 0.75rem; color: #5d4037; margin-bottom: 1rem;">
+                        Click on any region to discover coffee culture & famous shops
+                    </p>
+                    <div style="position: relative; background: linear-gradient(135deg, #f5e6d3 0%, #e6ccb2 100%); border-radius: 0.5rem; padding: 2rem;">
+                        <!-- Decorative vintage corners -->
+                        <div style="position: absolute; top: 0.5rem; left: 0.5rem; width: 1.5rem; height: 1.5rem; border-top: 3px solid #5d4037; border-left: 3px solid #5d4037;"></div>
+                        <div style="position: absolute; top: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; border-top: 3px solid #5d4037; border-right: 3px solid #5d4037;"></div>
+                        <div style="position: absolute; bottom: 0.5rem; left: 0.5rem; width: 1.5rem; height: 1.5rem; border-bottom: 3px solid #5d4037; border-left: 3px solid #5d4037;"></div>
+                        <div style="position: absolute; bottom: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; border-bottom: 3px solid #5d4037; border-right: 3px solid #5d4037;"></div>
+
+                        <!-- Map content - Clickable Image Map -->
+                        <div style="text-align: center; position: relative; padding: 1rem; border-radius: 0.5rem; background: linear-gradient(135deg, #f5e6d3 0%, #e6ccb2 100%);">
+                            <div style="background: linear-gradient(135deg, #f5e6d3 0%, #e6ccb2 100%); display: inline-block; border-radius: 0.5rem;">
+                                <img src="world_map.jpg" alt="World Map" usemap="#worldmap" id="world-map-img" style="width: 100%; max-width: 800px; border-radius: 0.5rem; filter: sepia(0.3) saturate(1.3); mix-blend-mode: darken;">
+                            </div>
+
+                            <!-- SVG overlay for highlighting - using clip-path to stay within continent boundaries -->
+                            <svg id="map-overlay" viewBox="0 0 800 520" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 800px; height: auto; pointer-events: none; border-radius: 0.5rem;">
+                                <defs>
+                                    <!-- Clip paths matching tight colored regions -->
+                                    <clipPath id="clip-usa">
+                                        <polygon points="65,55 95,45 130,35 165,32 200,35 235,42 265,55 290,72 315,95 335,125 350,155 360,185 365,215 362,245 352,270 335,290 310,305 280,315 245,318 210,312 175,300 145,280 115,255 90,225 72,190 60,150 58,110 62,75" />
+                                    </clipPath>
+                                    <clipPath id="clip-brazil">
+                                        <polygon points="210,240 245,232 275,235 300,245 320,262 335,285 345,315 350,345 350,375 345,405 335,432 318,455 295,475 270,487 240,492 210,490 185,480 165,462 150,440 142,415 138,385 140,355 148,325 162,295 180,265 195,248" />
+                                    </clipPath>
+                                    <clipPath id="clip-europe">
+                                        <polygon points="390,60 420,48 450,42 480,42 510,48 535,60 555,78 572,98 585,120 590,142 590,165 582,185 568,202 548,215 525,225 500,230 472,228 445,220 420,208 398,192 382,172 372,150 368,125 370,100 378,78" />
+                                    </clipPath>
+                                    <clipPath id="clip-italy">
+                                        <polygon points="405,175 440,162 475,160 510,168 540,185 565,210 580,240 590,275 592,310 588,345 575,380 555,410 528,435 495,450 458,458 420,455 385,445 358,425 338,400 325,370 318,335 318,300 325,265 340,230 360,200 380,182" />
+                                    </clipPath>
+                                    <clipPath id="clip-japan">
+                                        <polygon points="558,45 590,35 625,32 660,35 695,48 725,68 750,95 770,125 785,160 792,195 792,230 785,265 770,295 750,320 725,342 695,360 660,372 625,378 590,378 558,368 530,352 508,330 490,305 478,275 472,240 472,205 480,170 495,138 515,105 535,75" />
+                                    </clipPath>
+                                    <clipPath id="clip-australia">
+                                        <polygon points="642,310 675,305 708,312 735,328 755,350 768,378 775,408 775,435 768,460 752,480 732,492 708,500 680,502 650,498 622,488 598,472 580,452 568,428 562,402 562,375 570,348 585,328 605,315 622,308" />
+                                    </clipPath>
+                                </defs>
+
+                                <!-- North America (Yellow) highlight -->
+                                <g id="highlight-usa" clip-path="url(#clip-usa)">
+                                    <polygon points="65,55 95,45 130,35 165,32 200,35 235,42 265,55 290,72 315,95 335,125 350,155 360,185 365,215 362,245 352,270 335,290 310,305 280,315 245,318 210,312 175,300 145,280 115,255 90,225 72,190 60,150 58,110 62,75"
+                                        fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- South America (Red) highlight -->
+                                <g id="highlight-brazil" clip-path="url(#clip-brazil)">
+                                    <polygon points="210,240 245,232 275,235 300,245 320,262 335,285 345,315 350,345 350,375 345,405 335,432 318,455 295,475 270,487 240,492 210,490 185,480 165,462 150,440 142,415 138,385 140,355 148,325 162,295 180,265 195,248"
+                                        fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- Europe (Green) highlight -->
+                                <g id="highlight-europe" clip-path="url(#clip-europe)">
+                                    <polygon points="390,60 420,48 450,42 480,42 510,48 535,60 555,78 572,98 585,120 590,142 590,165 582,185 568,202 548,215 525,225 500,230 472,228 445,220 420,208 398,192 382,172 372,150 368,125 370,100 378,78"
+                                        fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- Africa (Purple) highlight -->
+                                <g id="highlight-italy" clip-path="url(#clip-italy)">
+                                    <polygon points="405,175 440,162 475,160 510,168 540,185 565,210 580,240 590,275 592,310 588,345 575,380 555,410 528,435 495,450 458,458 420,455 385,445 358,425 338,400 325,370 318,335 318,300 325,265 340,230 360,200 380,182"
+                                        fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- Asia (Orange) highlight -->
+                                <g id="highlight-japan" clip-path="url(#clip-japan)">
+                                    <polygon points="558,45 590,35 625,32 660,35 695,48 725,68 750,95 770,125 785,160 792,195 792,230 785,265 770,295 750,320 725,342 695,360 660,372 625,378 590,378 558,368 530,352 508,330 490,305 478,275 472,240 472,205 480,170 495,138 515,105 535,75"
+                                        fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- Australia (Pink) highlight -->
+                                <g id="highlight-australia" clip-path="url(#clip-australia)">
+                                    <polygon points="642,310 675,305 708,312 735,328 755,350 768,378 775,408 775,435 768,460 752,480 732,492 708,500 680,502 650,498 622,488 598,472 580,452 568,428 562,402 562,375 570,348 585,328 605,315 622,308"
+                                        fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- Antarctica (Gray) highlight -->
+                                <g id="highlight-antarctica">
+                                    <rect x="50" y="478" width="700" height="37" fill="#FFFFFF" fill-opacity="0" stroke="#000000" stroke-width="0" style="transition: all 0.3s;" />
+                                </g>
+
+                                <!-- Clickable markers (coffee cups) EXACTLY in center of each continent -->
+                                <!-- North America (Yellow) - center -->
+                                <text x="200" y="140" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('usa')">☕</text>
+                                <!-- South America (Red) - center -->
+                                <text x="260" y="300" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('brazil')">☕</text>
+                                <!-- Europe (Green) - center of green area -->
+                                <text x="470" y="65" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('europe')">☕</text>
+                                <!-- Africa (Purple) - center -->
+                                <text x="455" y="250" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('africa')">☕</text>
+                                <!-- Asia (Orange) - center -->
+                                <text x="570" y="60" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('japan')">☕</text>
+                                <!-- Australia (Pink) - center -->
+                                <text x="640" y="290" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('australia')">☕</text>
+                                <!-- Antarctica (Gray) - center -->
+                                <text x="530" y="398" font-size="35" text-anchor="middle" fill="#3e2723" style="cursor: pointer; filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5)); pointer-events: auto;" onclick="showCountryInfo('antarctica')">☕</text>
+                            </svg>
+
+                            <map name="worldmap">
+                                <!-- North America - Clickable point EXACTLY in center of yellow continent -->
+                                <area shape="circle" coords="200,140,25"
+                                    href="javascript:showCountryInfo('usa')" alt="North America" title="North America - Click the coffee cup"
+                                    onmouseover="highlightRegion('usa')" onmouseout="unhighlightRegion('usa')" />
+
+                                <!-- South America - Clickable point EXACTLY in center of red continent -->
+                                <area shape="circle" coords="260,300,25"
+                                    href="javascript:showCountryInfo('brazil')" alt="South America" title="South America - Click the coffee cup"
+                                    onmouseover="highlightRegion('brazil')" onmouseout="unhighlightRegion('brazil')" />
+
+                                <!-- Europe - Clickable point in center of green continent -->
+                                <area shape="circle" coords="470,65,25"
+                                    href="javascript:showCountryInfo('europe')" alt="Europe" title="Europe - Click the coffee cup"
+                                    onmouseover="highlightRegion('europe')" onmouseout="unhighlightRegion('europe')" />
+
+                                <!-- Africa - Clickable point EXACTLY in center of purple continent -->
+                                <area shape="circle" coords="455,250,25"
+                                    href="javascript:showCountryInfo('africa')" alt="Africa" title="Africa - Click the coffee cup"
+                                    onmouseover="highlightRegion('africa')" onmouseout="unhighlightRegion('africa')" />
+
+                                <!-- Asia - Clickable point EXACTLY in center of orange continent -->
+                                <area shape="circle" coords="570,60,25"
+                                    href="javascript:showCountryInfo('japan')" alt="Asia" title="Asia - Click the coffee cup"
+                                    onmouseover="highlightRegion('japan')" onmouseout="unhighlightRegion('japan')" />
+
+                                <!-- Australia - Clickable point EXACTLY in center of pink continent -->
+                                <area shape="circle" coords="640,290,25"
+                                    href="javascript:showCountryInfo('australia')" alt="Australia" title="Australia - Click the coffee cup"
+                                    onmouseover="highlightRegion('australia')" onmouseout="unhighlightRegion('australia')" />
+
+                                <!-- Antarctica - Clickable point EXACTLY in center of gray region -->
+                                <area shape="circle" coords="530,398,25"
+                                    href="javascript:showCountryInfo('antarctica')" alt="Antarctica" title="Antarctica - Click the coffee cup"
+                                    onmouseover="highlightRegion('antarctica')" onmouseout="unhighlightRegion('antarctica')" />
+                            </map>
+                        </div>
+
+                        <div class="text-center" style="margin-top: 1rem;">
+                            <p class="font-typewriter" style="font-size: 0.7rem; color: #5d4037; font-style: italic;">
+                                ✦ Click any region to explore coffee culture ✦
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal for Country Info -->
+                <div id="country-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;">
+                    <div style="background-color: #fdf6e3; border: 4px solid #6d4c41; border-radius: 1rem; padding: 2rem; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        <button onclick="closeCountryModal()" style="position: absolute; top: 1rem; right: 1rem; background: #5d4037; color: #fdf6e3; border: none; border-radius: 50%; width: 2rem; height: 2rem; font-size: 1.2rem; cursor: pointer; font-weight: bold;">×</button>
+
+                        <div id="modal-content">
+                            <!-- Content will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- International Price Comparison Table -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <h2 class="font-cormorant text-center" style="font-size: 1.5rem; font-weight: bold; color: #3e2723; margin-bottom: 1rem;">
+                        Coffee Prices by Country
+                    </h2>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 3px solid #6d4c41;">
+                                    <th class="font-cormorant" style="font-size: 1rem; font-weight: bold; color: #3e2723; padding: 0.8rem; text-align: left;">Country</th>
+                                    <th class="font-cormorant" style="font-size: 1rem; font-weight: bold; color: #3e2723; padding: 0.8rem; text-align: center;">Espresso</th>
+                                    <th class="font-cormorant" style="font-size: 1rem; font-weight: bold; color: #3e2723; padding: 0.8rem; text-align: center;">Cappuccino</th>
+                                    <th class="font-cormorant" style="font-size: 1rem; font-weight: bold; color: #3e2723; padding: 0.8rem; text-align: center;">Latte</th>
+                                    <th class="font-cormorant" style="font-size: 1rem; font-weight: bold; color: #3e2723; padding: 0.8rem; text-align: center;">Americano</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/us.png" alt="USA" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">USA</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">$2.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">$3.75</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">$4.00</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">$3.00</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/gb.png" alt="UK" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">UK</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">£2.20</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">£2.90</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">£3.10</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">£2.50</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/it.png" alt="Italy" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">Italy</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€1.00</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€1.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€1.80</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€1.20</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/au.png" alt="Australia" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">Australia</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">A$3.20</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">A$4.20</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">A$4.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">A$3.50</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/jp.png" alt="Japan" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">Japan</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">¥280</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">¥380</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">¥420</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">¥320</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/br.png" alt="Brazil" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">Brazil</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">R$4.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">R$6.00</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">R$6.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">R$5.00</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #d7ccc8;" onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/fr.png" alt="France" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">France</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€2.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€3.20</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€3.50</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">€2.80</td>
+                                </tr>
+                                <tr onmouseover="this.style.backgroundColor='#e6ccb2'" onmouseout="this.style.backgroundColor=''">
+                                    <td class="font-typewriter" style="color: #3e2723; padding: 0.8rem; font-size: 0.85rem;"><img src="https://flagcdn.com/w40/ca.png" alt="Canada" style="width: 20px; margin-right: 0.5rem; vertical-align: middle;">Canada</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">C$2.75</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">C$3.95</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">C$4.25</td>
+                                    <td class="font-typewriter" style="color: #5d4037; padding: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: bold;">C$3.20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center" style="margin-top: 1rem;">
+                        <p class="font-typewriter" style="font-size: 0.75rem; color: #5d4037; font-style: italic;">
+                            ☕ Prices vary by location and establishment type ☕
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Coffee facts data
+        const coffeeFacts = [
+            "Coffee is the second most traded commodity in the world after oil.",
+            "The word 'coffee' comes from the Arabic word 'qahwah', meaning 'wine of the bean'.",
+            "Legend says a 9th-century Ethiopian goat herder discovered coffee when his goats became energetic after eating coffee berries.",
+            "Espresso means 'pressed out' in Italian, referring to the brewing method.",
+            "Finland consumes the most coffee per capita - about 12kg per person annually!",
+            "The coffee belt circles the globe between the Tropics of Cancer and Capricorn.",
+            "Dark roast coffee actually has less caffeine than light roast.",
+            "Coffee beans are actually seeds from coffee cherries, not beans at all.",
+            "The first webcam was created at Cambridge University to monitor a coffee pot.",
+            "Coffee was originally eaten, not drunk - Ethiopian tribes mixed it with animal fat for energy.",
+            "A single coffee tree produces only about 1-2 pounds of roasted coffee per year.",
+            "Coffee beans are green before roasting. The roasting process gives them their brown color and distinct aroma.",
+            "Adding cream to your coffee keeps it warm about 20% longer than black coffee.",
+            "Bach wrote a comic opera about coffee addiction called the Coffee Cantata in 1732.",
+            "Brazil produces about one-third of the world's coffee supply.",
+            "The most expensive coffee in the world comes from civet droppings (Kopi Luwak)."
+        ];
+
+        let currentFactIndex = 0;
+
+        // Page navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName + '-page').classList.add('active');
+        }
+
+        // Random fact generator
+        function showRandomFact() {
+            const factText = document.getElementById('fact-text');
+            const factCounter = document.getElementById('fact-counter');
+
+            // Fade out
+            factText.style.opacity = '0';
+
+            setTimeout(() => {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * coffeeFacts.length);
+                } while (newIndex === currentFactIndex && coffeeFacts.length > 1);
+
+                currentFactIndex = newIndex;
+                factText.textContent = coffeeFacts[currentFactIndex];
+                factCounter.textContent = `Fact ${currentFactIndex + 1} of ${coffeeFacts.length}`;
+
+                // Fade in
+                factText.style.opacity = '1';
+            }, 300);
+        }
+
+        // Country coffee data with top 10 coffee consumers per continent
+        const countryData = {
+            europe: {
+                name: 'Europe',
+                topConsumers: [
+                    { country: 'Finland', consumption: '12.0 kg/year', flag: '🇫🇮', flagCode: 'fi' },
+                    { country: 'Norway', consumption: '9.9 kg/year', flag: '🇳🇴', flagCode: 'no' },
+                    { country: 'Iceland', consumption: '9.0 kg/year', flag: '🇮🇸', flagCode: 'is' },
+                    { country: 'Denmark', consumption: '8.7 kg/year', flag: '🇩🇰', flagCode: 'dk' },
+                    { country: 'Netherlands', consumption: '8.4 kg/year', flag: '🇳🇱', flagCode: 'nl' },
+                    { country: 'Sweden', consumption: '8.2 kg/year', flag: '🇸🇪', flagCode: 'se' },
+                    { country: 'Switzerland', consumption: '7.9 kg/year', flag: '🇨🇭', flagCode: 'ch' },
+                    { country: 'Belgium', consumption: '6.8 kg/year', flag: '🇧🇪', flagCode: 'be' },
+                    { country: 'Luxembourg', consumption: '6.5 kg/year', flag: '🇱🇺', flagCode: 'lu' },
+                    { country: 'Germany', consumption: '6.4 kg/year', flag: '🇩🇪', flagCode: 'de' }
+                ]
+            },
+            usa: {
+                name: 'North America',
+                topConsumers: [
+                    { country: 'Canada', consumption: '6.2 kg/year', flag: '🇨🇦', flagCode: 'ca' },
+                    { country: 'United States', consumption: '4.2 kg/year', flag: '🇺🇸', flagCode: 'us' },
+                    { country: 'Costa Rica', consumption: '3.8 kg/year', flag: '🇨🇷', flagCode: 'cr' },
+                    { country: 'Puerto Rico', consumption: '3.5 kg/year', flag: '🇵🇷', flagCode: 'pr' },
+                    { country: 'Mexico', consumption: '2.5 kg/year', flag: '🇲🇽', flagCode: 'mx' },
+                    { country: 'Guatemala', consumption: '2.2 kg/year', flag: '🇬🇹', flagCode: 'gt' },
+                    { country: 'Honduras', consumption: '2.0 kg/year', flag: '🇭🇳', flagCode: 'hn' },
+                    { country: 'El Salvador', consumption: '1.9 kg/year', flag: '🇸🇻', flagCode: 'sv' },
+                    { country: 'Nicaragua', consumption: '1.7 kg/year', flag: '🇳🇮', flagCode: 'ni' },
+                    { country: 'Panama', consumption: '1.5 kg/year', flag: '🇵🇦', flagCode: 'pa' }
+                ]
+            },
+            africa: {
+                name: 'Africa',
+                topConsumers: [
+                    { country: 'Ethiopia', consumption: '2.6 kg/year', flag: '🇪🇹', flagCode: 'et' },
+                    { country: 'Algeria', consumption: '2.2 kg/year', flag: '🇩🇿', flagCode: 'dz' },
+                    { country: 'Tunisia', consumption: '2.0 kg/year', flag: '🇹🇳', flagCode: 'tn' },
+                    { country: 'Morocco', consumption: '1.4 kg/year', flag: '🇲🇦', flagCode: 'ma' },
+                    { country: 'South Africa', consumption: '1.2 kg/year', flag: '🇿🇦', flagCode: 'za' },
+                    { country: 'Kenya', consumption: '1.0 kg/year', flag: '🇰🇪', flagCode: 'ke' },
+                    { country: 'Egypt', consumption: '0.8 kg/year', flag: '🇪🇬', flagCode: 'eg' },
+                    { country: 'Uganda', consumption: '0.7 kg/year', flag: '🇺🇬', flagCode: 'ug' },
+                    { country: 'Rwanda', consumption: '0.5 kg/year', flag: '🇷🇼', flagCode: 'rw' },
+                    { country: 'Tanzania', consumption: '0.4 kg/year', flag: '🇹🇿', flagCode: 'tz' }
+                ]
+            },
+            australia: {
+                name: 'Australia & Oceania',
+                topConsumers: [
+                    { country: 'Australia', consumption: '3.0 kg/year', flag: '🇦🇺', flagCode: 'au' },
+                    { country: 'New Zealand', consumption: '2.8 kg/year', flag: '🇳🇿', flagCode: 'nz' },
+                    { country: 'Papua New Guinea', consumption: '1.2 kg/year', flag: '🇵🇬', flagCode: 'pg' },
+                    { country: 'Fiji', consumption: '0.9 kg/year', flag: '🇫🇯', flagCode: 'fj' },
+                    { country: 'Samoa', consumption: '0.7 kg/year', flag: '🇼🇸', flagCode: 'ws' },
+                    { country: 'Tonga', consumption: '0.6 kg/year', flag: '🇹🇴', flagCode: 'to' },
+                    { country: 'Vanuatu', consumption: '0.5 kg/year', flag: '🇻🇺', flagCode: 'vu' },
+                    { country: 'Solomon Islands', consumption: '0.4 kg/year', flag: '🇸🇧', flagCode: 'sb' },
+                    { country: 'Kiribati', consumption: '0.3 kg/year', flag: '🇰🇮', flagCode: 'ki' },
+                    { country: 'Micronesia', consumption: '0.2 kg/year', flag: '🇫🇲', flagCode: 'fm' }
+                ]
+            },
+            japan: {
+                name: 'Asia',
+                topConsumers: [
+                    { country: 'Japan', consumption: '3.5 kg/year', flag: '🇯🇵', flagCode: 'jp' },
+                    { country: 'South Korea', consumption: '2.7 kg/year', flag: '🇰🇷', flagCode: 'kr' },
+                    { country: 'Taiwan', consumption: '1.8 kg/year', flag: '🇹🇼', flagCode: 'tw' },
+                    { country: 'Singapore', consumption: '1.5 kg/year', flag: '🇸🇬', flagCode: 'sg' },
+                    { country: 'Malaysia', consumption: '1.4 kg/year', flag: '🇲🇾', flagCode: 'my' },
+                    { country: 'Thailand', consumption: '1.2 kg/year', flag: '🇹🇭', flagCode: 'th' },
+                    { country: 'Philippines', consumption: '1.1 kg/year', flag: '🇵🇭', flagCode: 'ph' },
+                    { country: 'Indonesia', consumption: '1.0 kg/year', flag: '🇮🇩', flagCode: 'id' },
+                    { country: 'Vietnam', consumption: '0.9 kg/year', flag: '🇻🇳', flagCode: 'vn' },
+                    { country: 'China', consumption: '0.1 kg/year', flag: '🇨🇳', flagCode: 'cn' }
+                ]
+            },
+            brazil: {
+                name: 'South America',
+                topConsumers: [
+                    { country: 'Brazil', consumption: '5.8 kg/year', flag: '🇧🇷', flagCode: 'br' },
+                    { country: 'Uruguay', consumption: '3.9 kg/year', flag: '🇺🇾', flagCode: 'uy' },
+                    { country: 'Argentina', consumption: '2.5 kg/year', flag: '🇦🇷', flagCode: 'ar' },
+                    { country: 'Colombia', consumption: '2.3 kg/year', flag: '🇨🇴', flagCode: 'co' },
+                    { country: 'Chile', consumption: '2.0 kg/year', flag: '🇨🇱', flagCode: 'cl' },
+                    { country: 'Venezuela', consumption: '1.8 kg/year', flag: '🇻🇪', flagCode: 've' },
+                    { country: 'Peru', consumption: '1.5 kg/year', flag: '🇵🇪', flagCode: 'pe' },
+                    { country: 'Ecuador', consumption: '1.3 kg/year', flag: '🇪🇨', flagCode: 'ec' },
+                    { country: 'Bolivia', consumption: '1.1 kg/year', flag: '🇧🇴', flagCode: 'bo' },
+                    { country: 'Paraguay', consumption: '0.9 kg/year', flag: '🇵🇾', flagCode: 'py' }
+                ]
+            },
+            antarctica: {
+                name: '❄️ Antarctica',
+                special: true,
+                message: 'We don\'t have coffee :( Please buy us'
+            }
+        };
+
+        // Show country information modal
+        function showCountryInfo(country) {
+            const modal = document.getElementById('country-modal');
+            const modalContent = document.getElementById('modal-content');
+            const data = countryData[country];
+
+            if (!data) return;
+
+            // Special case for Antarctica
+            if (data.special) {
+                modalContent.innerHTML = `
+                    <h2 class="font-cormorant" style="font-size: 1.8rem; font-weight: bold; color: #3e2723; margin-bottom: 1rem; text-align: center;">
+                        ${data.name}
+                    </h2>
+                    <div style="text-align: center; padding: 2rem;">
+                        <img src="eskimoboys.jpg" alt="Eskimo Boy" style="max-width: 300px; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                        <p class="font-typewriter" style="font-size: 1.3rem; color: #3e2723; font-weight: bold; margin-bottom: 1rem;">
+                            ${data.message}
+                        </p>
+                        <p class="font-typewriter" style="font-size: 0.9rem; color: #5d4037; font-style: italic;">
+                            - Eskimo Boys from Antarctica
+                        </p>
+                    </div>
+                `;
+            } else {
+                // Regular continents - show top 10 coffee consumers
+                modalContent.innerHTML = `
+                    <h2 class="font-cormorant" style="font-size: 1.8rem; font-weight: bold; color: #3e2723; margin-bottom: 1rem; text-align: center;">
+                        ${data.name}
+                    </h2>
+
+                    <div style="background-color: #f5e6d3; border: 2px solid #8d6e63; border-radius: 0.5rem; padding: 1rem;">
+                        <h3 class="font-cormorant" style="font-size: 1.2rem; font-weight: bold; color: #5d4037; margin-bottom: 0.8rem; text-align: center;">
+                            ☕ Top ${data.topConsumers.length} Coffee Consuming Countries
+                        </h3>
+                        <div class="font-typewriter" style="color: #3e2723; font-size: 0.85rem;">
+                            ${data.topConsumers.map((item, index) => `
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid #d7ccc8; ${index % 2 === 0 ? 'background-color: rgba(141, 110, 99, 0.1);' : ''}">
+                                    <span style="width: 2rem; font-weight: bold; color: #5d4037;">#${index + 1}</span>
+                                    <span style="flex: 1; margin-left: 0.5rem; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                        <img src="https://flagcdn.com/w20/${item.flagCode}.png" alt="${item.country}" style="width: 20px; height: auto;">
+                                        ${item.country}
+                                    </span>
+                                    <span style="font-weight: bold; color: #3e2723;">${item.consumption}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // Close modal
+        function closeCountryModal() {
+            document.getElementById('country-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('country-modal');
+            if (event.target === modal) {
+                closeCountryModal();
+            }
+        });
+
+        // Highlight region on hover - very subtle effect, no borders
+        function highlightRegion(region) {
+            const highlight = document.getElementById('highlight-' + region);
+            if (highlight) {
+                const element = highlight.querySelector('polygon') || highlight.querySelector('rect');
+                if (element) {
+                    // Very subtle brightness increase only
+                    element.setAttribute('fill-opacity', '0.15');
+                    element.setAttribute('stroke-width', '0');
+                }
+            }
+        }
+
+        // Remove highlight
+        function unhighlightRegion(region) {
+            const highlight = document.getElementById('highlight-' + region);
+            if (highlight) {
+                const element = highlight.querySelector('polygon') || highlight.querySelector('rect');
+                if (element) {
+                    element.setAttribute('fill-opacity', '0');
+                    element.setAttribute('stroke-width', '0');
+                }
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial random fact
+            currentFactIndex = Math.floor(Math.random() * coffeeFacts.length);
+            document.getElementById('fact-text').textContent = coffeeFacts[currentFactIndex];
+            document.getElementById('fact-counter').textContent = `Fact ${currentFactIndex + 1} of ${coffeeFacts.length}`;
+
+            // Add fade transition to fact text
+            document.getElementById('fact-text').style.transition = 'opacity 0.3s ease';
+        });
+    </script>
+</body>
+</html>
